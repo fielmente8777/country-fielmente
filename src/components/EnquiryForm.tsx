@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import { markLeadSubmitted } from "@/lib/leadPrompt";
 import { ArrowUpRight } from "./Icons";
+import FormShield from "./FormShield";
+import { STARTED_FIELD } from "@/lib/leadGuard";
 
 const DIAL_CODES = [
   "+34", "+49", "+39", "+33", "+46", "+30", "+41", "+351", "+31", "+43", "+385", "+44", "+353", "+32", "+47", "+45",
@@ -32,11 +34,14 @@ export default function EnquiryForm({ variant, country, dialCode, ctaLabel, ctaL
     e.preventDefault();
     setStatus("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    // How long the form was open: bots send within a few seconds (checked by /api/enquiry).
+    const started = Number(data[STARTED_FIELD]) || 0;
+    const elapsedMs = started ? Date.now() - started : -1;
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, dialCode: code, country, sourceUrl: window.location.href }),
+        body: JSON.stringify({ ...data, elapsedMs, turnstileToken: data["cf-turnstile-response"] || undefined, dialCode: code, country, sourceUrl: window.location.href }),
       });
       if (!res.ok) throw new Error(String(res.status));
       markLeadSubmitted();
@@ -46,9 +51,8 @@ export default function EnquiryForm({ variant, country, dialCode, ctaLabel, ctaL
     }
   }
 
-  const honeypot = (
-    <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-  );
+  // Hidden honeypot, fill-time stamp and Turnstile (see FormShield).
+  const honeypot = <FormShield />;
 
   const errorLine = status === "error" && (
     <p role="alert" className={`text-sm ${variant === "hero" ? "text-white" : "text-white/90"} mt-3`}>
