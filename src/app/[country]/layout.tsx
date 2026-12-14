@@ -5,6 +5,7 @@ import { WhatsAppFloat } from "@/components/SiteChrome";
 import { whatsappLink } from "@/data/site";
 import Salesiq from "@/components/zohochatbot/Salesiq";
 import GlobalLeadPopup from "@/components/GlobalLeadPopup";
+import Tracking from "@/components/Tracking";
 
 export function generateStaticParams() {
   return countries.map((c) => ({ country: c.slug }));
@@ -28,6 +29,7 @@ export default async function CountryLayout({
     // carry their own lang attribute. So the document language is English (the local English variant where there is one).
     <html lang={country.lang.startsWith("en") ? country.lang : "en"}>
       <body>
+        <Tracking />
         {children} 
         <WhatsAppFloat href={whatsappLink(country.inName)} />
         <Salesiq />

@@ -5,6 +5,7 @@ import { markLeadSubmitted } from "@/lib/leadPrompt";
 import { ArrowUpRight } from "./Icons";
 import FormShield from "./FormShield";
 import { STARTED_FIELD } from "@/lib/leadGuard";
+import { pushEventThen } from "@/components/Tracking";
 
 const DIAL_CODES = [
   "+34", "+49", "+39", "+33", "+46", "+30", "+41", "+351", "+31", "+43", "+385", "+44", "+353", "+32", "+47", "+45",
@@ -45,7 +46,8 @@ export default function EnquiryForm({ variant, country, dialCode, ctaLabel, ctaL
       });
       if (!res.ok) throw new Error(String(res.status));
       markLeadSubmitted();
-      window.location.href = THANK_YOU;
+      // Lead saved: tell Tag Manager (Google Ads conversion) before leaving for the thank-you page.
+      pushEventThen({ event: "generate_lead", form_name: "enquiry", form_page: window.location.pathname, country }, () => { window.location.href = THANK_YOU; });
     } catch {
       setStatus("error");
     }
