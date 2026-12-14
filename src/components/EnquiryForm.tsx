@@ -117,7 +117,7 @@ export default function EnquiryForm({ variant, country, dialCode, ctaLabel, ctaL
 
   return (
     <form onSubmit={onSubmit} className="bg-black rounded-[20px] p-6 md:p-8 text-white">
-      <p className="text-2xl font-semibold">Get A FREE Consultation!</p>
+      <p className="text-2xl font-semibold">Get A Consultation!</p>
       <p className="mt-2 text-white/85">Let&apos;s work on boosting your hotel&apos;s profitability!</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>

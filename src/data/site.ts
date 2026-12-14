@@ -89,7 +89,7 @@ export const internationalClients = [
 ];
 
 export const steps = [
-  { title: "Consult", description: "We start with a free audit of your website, search visibility, ads, OTA listings and reviews, and talk you through what we found on a call in your time zone." },
+  { title: "Consult", description: "We start with an audit of your website, search visibility, ads, OTA listings and reviews, and talk you through what we found on a call in your time zone." },
   { title: "Strategise", description: "We design a data-driven marketing plan for your property, built around your guests' source markets, seasons and booking channels." },
   { title: "Execute", description: "We run the campaigns, manage your channels and report every month on bookings, enquiries and spend, so your brand keeps standing out." },
 ];

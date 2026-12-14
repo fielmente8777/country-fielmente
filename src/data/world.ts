@@ -14,7 +14,7 @@ const LATAM = [...GLOBAL, "Despegar"];
 const BRAZIL = [...GLOBAL, "Decolar"];
 const SAFARI = [...GLOBAL, "SafariBookings"];
 
-const EN_CTA = "Book a free consultation";
+const EN_CTA = "Book a consultation";
 
 export const worldCountries: Country[] = [
   /* ---------------- Middle East & North Africa ---------------- */

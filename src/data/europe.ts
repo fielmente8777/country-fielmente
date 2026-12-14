@@ -342,7 +342,7 @@ export const countries: Country[] = [
     heroTitle: "More direct bookings for your hotel in the UK",
     heroAccent: "the UK",
     heroTitleEn: "Marketing for hotels, B&Bs and restaurants across England, Scotland, Wales and Northern Ireland",
-    cta: "Book a free consultation",
+    cta: "Book a consultation",
     metaTitle: "Hotel & Restaurant Marketing Agency for the UK | Fielmente",
     metaDescription:
       "Digital marketing for UK hotels, B&Bs, pubs with rooms and restaurants: SEO, Google Ads, social media, OTA management and websites that win direct bookings.",
@@ -369,7 +369,7 @@ export const countries: Country[] = [
     heroTitle: "More direct bookings for your hotel in Ireland",
     heroAccent: "Ireland",
     heroTitleEn: "Marketing for hotels, guesthouses and restaurants across Ireland",
-    cta: "Book a free consultation",
+    cta: "Book a consultation",
     metaTitle: "Hotel & Restaurant Marketing Agency for Ireland | Fielmente",
     metaDescription:
       "Digital marketing for hotels, guesthouses and restaurants in Ireland: SEO, Google Ads, social media, OTA management and websites that win direct bookings.",

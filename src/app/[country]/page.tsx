@@ -57,7 +57,7 @@ function faqs(c: Country) {
     },
     {
       q: "How is pricing handled?",
-      a: `After the free audit we send a written proposal with a monthly fee quoted in ${c.currency}, and we work under a signed engagement agreement.`,
+      a: `After the audit we send a written proposal with a monthly fee quoted in ${c.currency}, and we work under a signed engagement agreement.`,
     },
     c.region === "europe"
       ? {
@@ -189,7 +189,7 @@ export default async function CountryPage({ params }: Params) {
                     </li>
                   ))}
                 </ul>
-                <DarkButton href="#contact">Book My Free Consultation Call</DarkButton>
+                <DarkButton href="#contact">Book My Consultation Call</DarkButton>
               </div>
               <div className="w-full relative aspect-[465/508] max-w-md mx-auto">
                 <Image src="/home/about.webp" alt="Hotels and resorts marketed by Fielmente" fill sizes="(max-width: 1024px) 90vw, 460px" className="object-contain" />
@@ -292,7 +292,7 @@ export default async function CountryPage({ params }: Params) {
                 <div className="text-white space-y-4 max-w-lg">
                   <h2 className="md:text-[2.1rem]/tight text-2xl font-semibold">Elevate your Hospitality Brand {c.inName} Today!</h2>
                   <p className="text-white/90">
-                    Ready to transform your digital presence? Book a free audit and we&apos;ll show you where your next direct bookings will come from.
+                    Ready to transform your digital presence? Book an audit and we&apos;ll show you where your next direct bookings will come from.
                   </p>
                   <a href="#contact" className="inline-flex w-fit items-center gap-2 rounded-full bg-white text-black font-medium px-6 py-3 transition-all duration-300 hover:shadow-2xl active:scale-95">
                     Schedule Call
@@ -315,10 +315,10 @@ export default async function CountryPage({ params }: Params) {
               <div className="py-5 px-6 border border-main-border rounded-2xl flex flex-col gap-5 shadow-md">
                 <Image src="/home/img.png" alt="Fielmente consultant" width={64} height={64} className="rounded-full border object-contain" />
                 <div>
-                  <p className="text-lg font-semibold text-primary">Get A FREE Consultation!</p>
+                  <p className="text-lg font-semibold text-primary">Get A Consultation!</p>
                   <p className="text-sm text-secondary">Let&apos;s work on boosting your hotel&apos;s profitability!</p>
                 </div>
-                <DarkButton href="#contact" className="w-full! text-sm">Book a Free Call</DarkButton>
+                <DarkButton href="#contact" className="w-full! text-sm">Book a Call</DarkButton>
               </div>
             </div>
             <div>

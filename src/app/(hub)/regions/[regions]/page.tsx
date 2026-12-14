@@ -100,7 +100,7 @@ export default async function RegionPage({ params }: Params) {
         <section id="contact" className="max_screen_width relative py-12 md:py-18 after:absolute md:after:inset-4 after:inset-2 md:after:rounded-[24px] after:rounded-xl after:bg-[#F9FAFB] after:-z-10 isolate">
           <div className="max_width grid lg:grid-cols-2 gap-10 items-start">
             <div className="space-y-8 max-md:px-2">
-              <SectionHeading eyebrow="Contact Us" title="Get a free audit of your <span>hotel marketing</span>" />
+              <SectionHeading eyebrow="Contact Us" title="Get an audit of your <span>hotel marketing</span>" />
               <p className="text-secondary leading-relaxed">
                 Tell us about your property and we&apos;ll review your website, search visibility, ads and OTA listings, then walk you through what we found on a call in your time zone.
               </p>

@@ -32,7 +32,7 @@ export function Header({ ctaHref = "#contact", homeHref = "/" }: { ctaHref?: str
             href={ctaHref}
             className="flex items-center gap-2 rounded-full bg-btn-dark text-white md:text-base text-xs font-medium md:px-6 px-4 md:py-3 py-2.5 transition-all duration-300 hover:shadow-2xl active:scale-95 text-nowrap"
           >
-            Get a Free Audit Report
+            Get an Audit Report
             <span className="w-6 aspect-square flex items-center justify-center bg-white rounded-full text-primary">
               <ArrowUpRight />
             </span>
