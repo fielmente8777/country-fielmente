@@ -44,7 +44,7 @@ async function turnstilePasses(token: string, ip: string): Promise<boolean> {
 
 // Leads go to the same Eazotel CRM endpoint the fielmente.com forms use, so they
 // appear in the existing leads dashboard. Override with ENQUIRY_ENDPOINT if needed.
-const ENDPOINT = process.env.ENQUIRY_ENDPOINT || "https://nexon.eazotel.com/eazotel/addcontacts";
+const ENDPOINT = process.env.ENQUIRY_ENDPOINT || "https://gn.eazotel.com/api/v1/public/leads";
 const DOMAIN = process.env.ENQUIRY_DOMAIN || "fielmente";
 
 const MAX = 2000;
@@ -106,17 +106,17 @@ export async function POST(req: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        Domain: DOMAIN,
+        domain: DOMAIN,
         email,
-        Name: name,
-        Contact: `${dialCode}${phone.replace(/\s|-/g, "")}`,
-        Description: description,
-        created_from: "webform",
-        source_url: sourceUrl,
+        name: name,
+        phone: `${dialCode}${phone.replace(/\s|-/g, "")}`,
+        message: description,
+        source: "webform",
+        sourceUrl: sourceUrl,
       }),
     });
-    const data = (await res.json().catch(() => ({}))) as { Status?: unknown };
-    if (!res.ok || !data.Status) {
+    const data = (await res.json().catch(() => ({}))) as { success?: unknown };
+    if (!res.ok || data.success !== true) {
       console.error("Lead endpoint rejected enquiry", res.status, data);
       recentPhones.delete(fullPhone);
       return NextResponse.json({ error: "Delivery failed" }, { status: 502 });
