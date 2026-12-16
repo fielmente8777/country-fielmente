@@ -42,7 +42,7 @@ The design is taken from the fielmente.com codebase (`fielmente8777/fielmente-ju
 
 ## Enquiry forms
 
-Both forms (hero and contact) POST to `/api/enquiry`, which forwards the lead server-side to the same Eazotel CRM endpoint the fielmente.com forms use (`nexon.eazotel.com/eazotel/addcontacts`, Domain `fielmente`), so leads appear in the existing leads dashboard with the country page in the description. On success the visitor goes to fielmente.com/thank-you/, like on the main site. If delivery fails, the form tells the visitor to use WhatsApp instead.
+Both forms (hero and contact) POST to `/api/enquiry`, which forwards the lead server-side to the same Eazotel CRM endpoint the fielmente.com forms use (`gn.eazotel.com/api/v1/public/leads`, domain `fielmente`), so leads appear in the existing leads dashboard with the country page in the description. On success the visitor goes to fielmente.com/thank-you/, like on the main site. If delivery fails, the form tells the visitor to use WhatsApp instead.
 
 ## Before go-live checklist
 
